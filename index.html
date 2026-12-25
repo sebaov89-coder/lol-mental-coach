@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sebastián Orellana Varela | Psicólogo Clínico y Coach Mental de League of Legends</title>
+  <meta name="description" content="Atención psicológica clínica y coaching mental para jugadores de League of Legends. Control del tilt, regulación emocional y toma de decisiones.">
+  <meta name="theme-color" content="#0a0d14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0a0d14;
+      --bg-alt: #0f131d;
+      --card: #151a27;
+      --borde: #252d3f;
+      --texto: #e8ebf2;
+      --suave: #9aa4b8;
+      --acento: #5eead4;
+      --oro: #d8b76a;
+      --radio: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { background: var(--bg); color: var(--texto); font: 400 16px/1.7 Inter, system-ui, sans-serif; }
+    h1, h2, h3 { font-family: Sora, system-ui, sans-serif; line-height: 1.2; }
+    h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin-bottom: 14px; }
+    h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    a { color: var(--acento); }
+    .contenedor { width: min(1100px, 100% - 40px); margin-inline: auto; }
+    section { padding: 90px 0; }
+    .alt { background: var(--bg-alt); border-block: 1px solid var(--borde); }
+    .etiqueta { color: var(--oro); font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
+    .intro { color: var(--suave); max-width: 660px; margin-bottom: 40px; }
+    :focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+
+    /* Navegación */
+    header { position: sticky; top: 0; z-index: 10; background: rgba(10,13,20,.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--borde); }
+    nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 14px 0; }
+    .logo { font-family: Sora, sans-serif; font-weight: 700; color: var(--texto); text-decoration: none; }
+    .logo span { color: var(--acento); }
+    nav ul { display: flex; gap: 22px; list-style: none; }
+    nav ul a { color: var(--suave); text-decoration: none; font-size: .92rem; }
+    nav ul a:hover { color: var(--texto); }
+
+    /* Botones */
+    .btn { display: inline-block; padding: 13px 26px; border-radius: 999px; border: 1px solid var(--acento); font: 600 .95rem Inter, sans-serif; text-decoration: none; cursor: pointer; transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primario { background: var(--acento); color: #06231f; }
+    .btn-secundario { background: transparent; color: var(--acento); }
+
+    /* Portada */
+    .hero { padding: 100px 0 110px; background:
+      radial-gradient(700px 420px at 85% 15%, rgba(94,234,212,.13), transparent 70%),
+      radial-gradient(600px 400px at 5% 90%, rgba(216,183,106,.09), transparent 70%); }
+    .hero-grid { display: grid; grid-template-columns: 1.4fr .8fr; gap: 50px; align-items: center; }
+    .hero h1 { font-size: clamp(2.1rem, 5.5vw, 3.6rem); margin-bottom: 20px; }
+    .hero h1 em { font-style: normal; color: var(--acento); }
+    .hero p.sub { color: var(--suave); font-size: 1.1rem; max-width: 580px; margin-bottom: 30px; }
+    .acciones { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 30px; }
+    .insignias { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; }
+    .insignias li { border: 1px solid var(--borde); background: var(--card); border-radius: 999px; padding: 5px 14px; font-size: .82rem; color: var(--suave); }
+    .foto { aspect-ratio: 4/5; border-radius: 24px; border: 1px solid var(--borde); background: var(--card); overflow: hidden; display: grid; place-items: center; color: var(--suave); text-align: center; }
+    .foto img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Tarjetas */
+    .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .tarjeta { background: var(--card); border: 1px solid var(--borde); border-radius: var(--radio); padding: 26px; }
+    .tarjeta p, .tarjeta li { color: var(--suave); font-size: .94rem; }
+    .enfoque { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .enfoque p { color: var(--suave); margin-bottom: 16px; }
+    .servicios { margin-top: 30px; }
+    .servicios ul { padding-left: 18px; margin-top: 10px; }
+    .aviso { margin-top: 30px; border-left: 3px solid var(--oro); background: var(--card); padding: 16px 20px; border-radius: 0 12px 12px 0; font-size: .92rem; }
+
+    /* Galería */
+    .filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+    .filtro { background: transparent; border: 1px solid var(--borde); color: var(--suave); border-radius: 999px; padding: 8px 18px; font: 500 .88rem Inter, sans-serif; cursor: pointer; }
+    .filtro[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #06231f; }
+    .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; align-items: start; }
+    .video { background: var(--card); border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; }
+    .marco { aspect-ratio: 16/9; background: #05070b; display: grid; place-items: center; color: var(--suave); font-size: .9rem; }
+    .marco.vertical { aspect-ratio: 9/16; }
+    .marco iframe { width: 100%; height: 100%; border: 0; }
+    .video .info { padding: 16px 18px; }
+    .video .cat { color: var(--oro); font-size: .76rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+
+    /* Contacto */
+    .contacto-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start; }
+    form { display: grid; gap: 14px; }
+    label { display: grid; gap: 6px; font-size: .88rem; font-weight: 500; }
+    input, select, textarea { width: 100%; background: var(--bg); color: var(--texto); border: 1px solid var(--borde); border-radius: 10px; padding: 12px 14px; font: inherit; }
+    .nota { color: var(--suave); font-size: .82rem; }
+    .crisis { margin-top: 30px; border: 1px solid #6b3a44; background: #1d1218; border-radius: 12px; padding: 18px 20px; font-size: .92rem; }
+
+    footer { padding: 34px 0; border-top: 1px solid var(--borde); color: var(--suave); font-size: .85rem; text-align: center; }
+
+    @media (max-width: 800px) {
+      section { padding: 64px 0; }
+      .hero { padding: 60px 0 70px; }
+      .hero-grid, .enfoque, .contacto-grid { grid-template-columns: 1fr; }
+      .foto { max-width: 320px; width: 100%; margin-inline: auto; }
+      nav ul { gap: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="contenedor" aria-label="Principal">
+      <a class="logo" href="#inicio">lol<span>·mental·</span>coach</a>
+      <ul>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. PORTADA -->
+    <section class="hero" id="inicio">
+      <div class="contenedor hero-grid">
+        <div>
+          <p class="etiqueta" data-nombre>Sebastián Andrés Orellana Varela</p>
+          <h1>Psicólogo Clínico y <em>Coach Mental</em> de League of Legends</h1>
+          <p class="sub">Psicología real para cuidar tu salud mental y para jugar con más claridad, dentro y fuera de la Grieta.</p>
+          <div class="acciones">
+            <a class="btn btn-primario" href="#videos">Ver videos</a>
+            <a class="btn btn-secundario" href="#contacto">Agendar consulta</a>
+          </div>
+          <ul class="insignias">
+            <li>Registro Superintendencia de Salud N° 458025</li>
+            <li>Rango Maestro en LoL</li>
+          </ul>
+        </div>
+        <div class="foto" id="foto">Aquí va tu foto</div>
+      </div>
+    </section>
+
+    <!-- 2. SOBRE MÍ Y CONSULTA CLÍNICA -->
+    <section class="alt" id="sobre-mi">
+      <div class="contenedor">
+        <p class="etiqueta">Sobre mí y consulta clínica</p>
+        <h2>Un espacio serio, cercano y sin juicios</h2>
+        <div class="enfoque">
+          <div>
+            <p>Soy psicólogo clínico y atiendo a personas que atraviesan dificultades emocionales y de salud mental. Cada proceso comienza por escuchar tu historia y comprender qué te ocurre, antes de decidir cómo trabajarlo.</p>
+            <p>Acordamos objetivos en conjunto, revisamos los avances y, cuando hace falta, coordino o derivo a psiquiatría u otros profesionales.</p>
+          </div>
+          <div>
+            <p>La confidencialidad y el respeto son la base del trabajo, dentro de los límites que establecen la ética profesional y la ley, los que conversamos desde la primera sesión.</p>
+            <p>Además juego League of Legends en rango Maestro, así que conozco de cerca la frustración, la presión y el tilt de una partida.</p>
+          </div>
+        </div>
+
+        <div class="rejilla">
+          <article class="tarjeta">
+            <h3>Depresión</h3>
+            <p>Acompañamiento para el ánimo bajo persistente, la pérdida de interés y el desgaste en la vida diaria.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Trastorno bipolar</h3>
+            <p>Psicoeducación, rutinas y detección temprana de señales, como complemento del tratamiento psiquiátrico.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Trastornos de personalidad</h3>
+            <p>Trabajo sostenido sobre los patrones que afectan tus relaciones, tu identidad y tu forma de reaccionar.</p>
+          </article>
+          <article class="tarjeta">
+            <h3>Regulación emocional</h3>
+            <p>Herramientas para reconocer lo que sientes, tolerar el malestar y responder con mayor calma.</p>
+          </article>
+        </div>
+
+        <div class="rejilla servicios">
+          <article class="tarjeta">
+            <h3>Consulta clínica</h3>
+            <p>Atención de salud mental.</p>
+            <ul>
+              <li>Evaluación psicológica</li>
+              <li>Psicoterapia</li>
+              <li>Derivación y trabajo en red</li>
+            </ul>
+          </article>
+          <article class="tarjeta">
+            <h3>Coaching mental para LoL</h3>
+            <p>Entrenamiento orientado al rendimiento.</p>
+            <ul>
+              <li>Control del tilt</li>
+              <li>Decisiones bajo presión</li>
+              <li>Concentración, hábitos y comunicación</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="aviso">El coaching mental es un servicio distinto de la psicoterapia y no la reemplaza. Si en el coaching aparecen señales que requieren atención clínica, lo conversaremos y orientaré la derivación que corresponda.</p>
+      </div>
+    </section>
+
+    <!-- 3. GALERÍA DE VIDEOS -->
+    <section id="videos">
+      <div class="contenedor">
+        <p class="etiqueta">LoL + Psicología</p>
+        <h2>Galería de videos</h2>
+        <p class="intro">Jugadas reales explicadas desde la psicología: qué pasa en tu cabeza y qué puedes hacer en la siguiente partida.</p>
+        <div class="filtros" id="filtros" role="group" aria-label="Categorías de video"></div>
+        <div class="videos" id="galeria"></div>
+      </div>
+    </section>
+
+    <!-- 4. CONTACTO -->
+    <section class="alt" id="contacto">
+      <div class="contenedor contacto-grid">
+        <div>
+          <p class="etiqueta">Contacto</p>
+          <h2>Agendemos una conversación</h2>
+          <p class="intro">Para pacientes y alumnos de coaching. Escríbeme y coordinamos horario, modalidad y valores.</p>
+          <a class="btn btn-primario" id="btn-whatsapp" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <div class="crisis">
+            <strong>¿Estás en crisis o en riesgo?</strong> Esta web no es un canal de urgencias. En Chile puedes llamar gratis desde tu celular al <a href="tel:*4141">*4141</a> (Línea de Prevención del Suicidio, 24 horas), al <a href="tel:131">131</a> (SAMU) o acudir al servicio de urgencia más cercano.
+          </div>
+        </div>
+
+        <form class="tarjeta" id="formulario">
+          <label>Nombre
+            <input name="nombre" required autocomplete="name">
+          </label>
+          <label>Me interesa
+            <select name="servicio">
+              <option>Consulta clínica</option>
+              <option>Coaching mental para LoL</option>
+              <option>Otra consulta</option>
+            </select>
+          </label>
+          <label>Mensaje breve
+            <textarea name="mensaje" rows="4" maxlength="500" required placeholder="Ej.: me gustaría saber los horarios disponibles"></textarea>
+          </label>
+          <p class="nota">Por tu privacidad, no incluyas diagnósticos ni detalles clínicos aquí; los veremos en sesión. Si eres menor de edad, contáctame junto a un adulto responsable. Al enviar se abrirá WhatsApp con tu mensaje listo; esta web no guarda tus datos.</p>
+          <button class="btn btn-primario" type="submit">Enviar por WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      <p>© <span id="anio"></span> <span data-nombre>Sebastián Andrés Orellana Varela</span> · Psicólogo Clínico <span id="registro">· Registro Superintendencia de Salud N° 458025</span></p>
+      <p>El contenido de este sitio es educativo y no constituye diagnóstico ni tratamiento. No está afiliado ni respaldado por Riot Games.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================
+       EDITA SOLO ESTE BLOQUE
+       ===================================================== */
+    const CONFIG = {
+      nombre: "Sebastián Andrés Orellana Varela",
+      whatsapp: "56994992393",  // código de país + número, sin +, espacios ni guiones
+      registro: "· Registro Superintendencia de Salud N° 458025",
+      foto: "foto.jpg"       // sube tu foto con este nombre exacto
+    };
+
+    const CATEGORIAS = ["Control del Tilt", "Toma de decisiones bajo presión", "Mis Jugadas"];
+
+    // Pega en "url" el enlace de YouTube (normal o Shorts) o el de TikTok.
+    // Para agregar más videos, copia una línea completa.
+    const VIDEOS = [
+      { categoria: "Control del Tilt", titulo: "Próximo video", url: "" },
+      { categoria: "Toma de decisiones bajo presión", titulo: "Próximo video", url: "" },
+      { categoria: "Mis Jugadas", titulo: "Próximo video", url: "" }
+    ];
+    /* ============ Fin del bloque editable ================ */
+
+    function datosVideo(url) {
+      let m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/);
+      if (m) return { src: "https://www.youtube-nocookie.com/embed/" + m[1], vertical: url.includes("/shorts/") };
+      m = url.match(/tiktok\.com\/.*\/video\/(\d+)/);
+      if (m) return { src: "https://www.tiktok.com/player/v1/" + m[1], vertical: true };
+      return null;
+    }
+
+    function crear(etiqueta, clase, texto) {
+      const el = document.createElement(etiqueta);
+      if (clase) el.className = clase;
+      if (texto) el.textContent = texto;
+      return el;
+    }
+
+    function pintarGaleria(filtro) {
+      const galeria = document.getElementById("galeria");
+      galeria.replaceChildren();
+      VIDEOS.filter(v => filtro === "Todos" || v.categoria === filtro).forEach(v => {
+        const tarjeta = crear("article", "video");
+        const datos = datosVideo(v.url);
+        const marco = crear("div", "marco" + (datos && datos.vertical ? " vertical" : ""));
+        if (datos) {
+          const iframe = crear("iframe");
+          iframe.src = datos.src;
+          iframe.title = v.titulo;
+          iframe.loading = "lazy";
+          iframe.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+          iframe.referrerPolicy = "strict-origin-when-cross-origin";
+          marco.append(iframe);
+        } else {
+          marco.textContent = "Muy pronto";
+        }
+        const info = crear("div", "info");
+        info.append(crear("p", "cat", v.categoria), crear("h3", "", v.titulo));
+        tarjeta.append(marco, info);
+        galeria.append(tarjeta);
+      });
+    }
+
+    const filtros = document.getElementById("filtros");
+    ["Todos", ...CATEGORIAS].forEach((nombre, i) => {
+      const boton = crear("button", "filtro", nombre);
+      boton.type = "button";
+      boton.setAttribute("aria-pressed", i === 0);
+      boton.addEventListener("click", () => {
+        filtros.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === boton));
+        pintarGaleria(nombre);
+      });
+      filtros.append(boton);
+    });
+    pintarGaleria("Todos");
+
+    const enlaceWhatsApp = texto => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(texto);
+
+    document.getElementById("btn-whatsapp").href = enlaceWhatsApp("Hola, vi tu web y me gustaría agendar una consulta.");
+
+    document.getElementById("formulario").addEventListener("submit", e => {
+      e.preventDefault();
+      const d = new FormData(e.target);
+      const texto = `Hola, soy ${d.get("nombre")}.\nMe interesa: ${d.get("servicio")}.\n${d.get("mensaje")}`;
+      window.open(enlaceWhatsApp(texto), "_blank", "noopener");
+    });
+
+    document.querySelectorAll("[data-nombre]").forEach(el => el.textContent = CONFIG.nombre);
+    document.getElementById("registro").textContent = CONFIG.registro;
+    document.getElementById("anio").textContent = new Date().getFullYear();
+    if (CONFIG.foto) {
+      const img = crear("img");
+      img.src = CONFIG.foto;
+      img.alt = "Fotografía de " + CONFIG.nombre;
+      img.onload = () => document.getElementById("foto").replaceChildren(img);
+    }
+  </script>
+</body>
+</html>

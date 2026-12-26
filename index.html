@@ -95,6 +95,14 @@
     .nota { color: var(--suave); font-size: .82rem; }
     .crisis { margin-top: 30px; border: 1px solid #6b3a44; background: #1d1218; border-radius: 12px; padding: 18px 20px; font-size: .92rem; }
 
+    /* Pausa */
+    .pausa { border: 1px solid rgba(94,234,212,.35); border-radius: var(--radio); padding: 30px; text-align: center; background: radial-gradient(600px 260px at 50% 100%, rgba(94,234,212,.13), transparent 70%), var(--card); }
+    .pausa p { color: var(--suave); max-width: 560px; margin-inline: auto; }
+    .pausa svg { width: 100%; height: 90px; margin: 18px 0; filter: drop-shadow(0 0 8px rgba(94,234,212,.35)); }
+    .pausa path { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; transition: opacity 3s ease; }
+    #fase { font: 700 1.4rem Sora, sans-serif; min-height: 2.4rem; margin-bottom: 10px; }
+    .pausa .nota { margin-top: 14px; font-size: .8rem; }
+
     footer { padding: 34px 0; border-top: 1px solid var(--borde); color: var(--suave); font-size: .85rem; text-align: center; }
 
     @media (max-width: 800px) {
@@ -106,7 +114,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .btn { transition: none; }
+      .btn, .pausa path { transition: none; }
     }
   </style>
 </head>
@@ -204,6 +212,23 @@
       </div>
     </section>
 
+    <!-- PAUSA -->
+    <section id="pausa">
+      <div class="contenedor">
+        <div class="pausa">
+          <h3>¿Vienes de perder? Haz una pausa antes de volver a la cola</h3>
+          <p>30 segundos de respiración: inhala en 4 y exhala en 6, tres veces.</p>
+          <svg viewBox="0 0 800 100" preserveAspectRatio="none" aria-hidden="true">
+            <path id="tilt" stroke="#ff7f8d" d="M0 50 L40 48 L62 18 L80 82 L100 34 L120 64 L150 52 L170 8 L190 92 L212 30 L232 72 L262 46 L300 55 L320 14 L340 86 L362 40 L400 58 L424 22 L444 90 L470 32 L500 50 L522 12 L546 84 L570 36 L600 60 L628 20 L650 80 L680 42 L720 58 L744 28 L764 70 L800 50"></path>
+            <path id="calma" stroke="#5eead4" style="opacity:0" d="M0 50 C50 16 110 16 160 50 S270 84 320 50 S430 16 480 50 S590 84 640 50 S750 16 800 50"></path>
+          </svg>
+          <div id="fase" aria-live="polite">En tilt</div>
+          <button type="button" class="btn btn-secundario" id="btn-pausa">Empezar la pausa</button>
+          <p class="nota">Es un ejercicio breve de regulación, no un tratamiento.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- 3. GALERÍA DE VIDEOS -->
     <section id="videos">
       <div class="contenedor">
@@ -222,6 +247,7 @@
           <p class="etiqueta">Contacto</p>
           <h2>Agendemos una conversación</h2>
           <p class="intro">Para pacientes y alumnos de coaching. Escríbeme y coordinamos horario, modalidad y valores.</p>
+          <p class="intro" id="lugar">Atiendo de forma presencial en Orienta Especialidades, San Martín 598, Los Ángeles, Región del Biobío, y también online. <a href="https://www.google.com/maps/search/?api=1&amp;query=Orienta%20Especialidades%2C%20San%20Mart%C3%ADn%20598%2C%20Los%20%C3%81ngeles" target="_blank" rel="noopener">Ver en el mapa</a></p>
           <a class="btn btn-primario" id="btn-whatsapp" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
           <div class="crisis">
             <strong>¿Estás en crisis o en riesgo?</strong> Esta web no es un canal de urgencias. En Chile puedes llamar gratis desde tu celular al <a href="tel:*4141">*4141</a> (Línea de Prevención del Suicidio, 24 horas), al <a href="tel:131">131</a> (SAMU) o acudir al servicio de urgencia más cercano.
@@ -330,6 +356,36 @@
       filtros.append(boton);
     });
     pintarGaleria("Todos");
+
+    // Pausa guiada: 3 ciclos de 4 s al inhalar y 6 s al exhalar
+    const botonPausa = document.getElementById("btn-pausa");
+    let reloj = null;
+    function senal(calma) {
+      document.getElementById("calma").style.opacity = calma;
+      document.getElementById("tilt").style.opacity = 1 - calma;
+    }
+    function detener(texto, etiqueta, calma) {
+      clearInterval(reloj);
+      reloj = null;
+      senal(calma);
+      document.getElementById("fase").textContent = texto;
+      botonPausa.textContent = etiqueta;
+    }
+    botonPausa.addEventListener("click", () => {
+      if (reloj) return detener("En tilt", "Empezar la pausa", 0);
+      const inicio = Date.now();
+      let anterior = "";
+      const paso = () => {
+        const t = (Date.now() - inicio) / 1000;
+        if (t >= 30) return detener("En calma. ¿Qué sí dependía de ti en la última partida?", "Repetir la pausa", 1);
+        const fase = t % 10 < 4 ? "Inhala" : "Exhala";
+        senal((Math.floor(t / 10) + 1) / 3);
+        if (fase !== anterior) document.getElementById("fase").textContent = anterior = fase;
+      };
+      botonPausa.textContent = "Detener";
+      reloj = setInterval(paso, 200);
+      paso();
+    });
 
     const enlaceWhatsApp = texto => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(texto);
 
